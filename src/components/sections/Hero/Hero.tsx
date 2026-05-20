@@ -1,5 +1,4 @@
 import { focusAreas } from '../../../data/content'
-import Button from '../../ui/Button/Button'
 import Eyebrow from '../../ui/Eyebrow/Eyebrow'
 import styles from './Hero.module.css'
 
@@ -9,23 +8,25 @@ export default function Hero() {
       <div className={styles.inner}>
         <div>
           <h1 className={styles.heading}>
-            An intellectual home for work about learning, systems, and making.
+            Designing for learning, agency, and inquiry.
           </h1>
           <p className={styles.lead}>
-            I design learning environments, curriculum systems, and professional learning
-            experiences that help people think with more agency in a computational world. My work
-            draws from computer science education, cognitive science, human-centered design,
-            teacher learning, and artistic practice.
+            My work centers on designing learning experiences, curriculum systems, and
+            professional learning that help people think with greater agency, curiosity, and
+            intentionality. I am especially interested in the intersection between computational
+            thinking, human-centered design, pedagogy, and the ways people learn to build, test,
+            revise, and make meaning through systems.
           </p>
           <p className={styles.secondary}>
-            I am especially interested in how people learn to debug, design, notice patterns,
-            build systems, and make meaning across fields — from early childhood classrooms to
-            teacher education to AI literacy.
+            Much of my work explores what it takes to move beyond surface-level change in
+            education: not simply adopting new strategies, but reshaping how teachers interpret
+            student thinking and creativity and create space for possibility and joy.
           </p>
-          <div className={styles.buttonRow}>
-            <Button href="#questions">Start with the questions →</Button>
-            <Button href="#cv" variant="secondary">View academic CV</Button>
-          </div>
+          <p className={styles.comingSoon}>
+            This site is currently in progress. Over time, it will become a home for projects,
+            essays, visual work, and ongoing questions about learning, systems, design, and
+            computation.
+          </p>
         </div>
 
         <aside className={styles.card}>

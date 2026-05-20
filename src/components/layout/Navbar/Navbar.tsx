@@ -1,4 +1,3 @@
-import { navLinks } from '../../../data/content'
 import styles from './Navbar.module.css'
 
 export default function Navbar() {
@@ -11,13 +10,6 @@ export default function Navbar() {
             Scholar-practitioner · Learning systems designer · Artist
           </span>
         </div>
-        <nav className={styles.nav}>
-          {navLinks.map(({ label, href }) => (
-            <a key={href} href={href}>
-              {label}
-            </a>
-          ))}
-        </nav>
       </div>
     </header>
   )
