@@ -1,0 +1,64 @@
+.section {
+  padding: 6rem 1.5rem;
+}
+
+.inner {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.heading {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(2.5rem, 5vw, 4.25rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+  max-width: 780px;
+}
+
+.description {
+  margin-top: 1.1rem;
+  max-width: 680px;
+  font-size: 1.02rem;
+  line-height: 1.75;
+  color: var(--text-soft);
+}
+
+.highlightGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.1rem;
+  margin-top: 2.2rem;
+}
+
+.highlightCard {
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(174, 191, 184, 0.35);
+  border-radius: 1.6rem;
+  padding: 1.5rem;
+}
+
+.highlightLabel {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: rgba(42, 37, 36, 0.48);
+}
+
+.highlightValue {
+  margin-top: 0.7rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--espresso);
+}
+
+@media (max-width: 900px) {
+  .highlightGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .section {
+    padding: 4.5rem 1.25rem;
+  }
+}

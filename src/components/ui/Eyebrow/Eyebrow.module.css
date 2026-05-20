@@ -1,0 +1,12 @@
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: rgba(42, 37, 36, 0.5);
+  margin-bottom: 0.9rem;
+}
+
+.eyebrow.onDark {
+  color: var(--sage);
+}
