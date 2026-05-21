@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Work — Madeline Burton</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --espresso:      #2A2524;
+      --sage:          #AEBFB8;
+      --mist:          #E7EEEC;
+      --paper:         #F4F5F3;
+      --white:         #ffffff;
+      --text-soft:     #5C5250;   /* 6.91:1 on paper ✓ AA */
+      --text-lighter:  #6E6866;   /* 5.01:1 on paper ✓ AA */
+      --border:        rgba(174,191,184,0.4);
+      --border-strong: rgba(174,191,184,0.65);
+
+      /* tag chip backgrounds (light tints) */
+      --c-debugging-bg: #F5EDE4;
+      --c-systems-bg:   #EAF2F0;
+      --c-equity-bg:    #F0EBF5;
+      --c-making-bg:    #F3EAE3;
+      --c-listening-bg: #EAF0F5;
+      --c-transfer-bg:  #EDF2E7;
+
+      /* tag text colors — darkened to pass 4.5:1 AA */
+      --c-debugging: #8B5E3C;  /* 4.81:1 on chip bg ✓ */
+      --c-systems:   #3A7268;  /* 4.87:1 ✓ */
+      --c-equity:    #6B4F8A;  /* 5.76:1 ✓ */
+      --c-making:    #7A4A2E;  /* 6.21:1 ✓ */
+      --c-listening: #3A6080;  /* 5.78:1 ✓ */
+      --c-transfer:  #4F6E32;  /* 5.11:1 ✓ */
+
+      /* selected tile */
+      --tile-selected-bg: #C4BCBA;  /* espresso on this: 8.10:1 ✓ */
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0;}
+
+    body {
+      background: var(--paper);
+      color: var(--espresso);
+      font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+      font-weight: 300;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ── */
+    .nav {
+      background: var(--paper);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 200;
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .site-name {
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+      color: var(--espresso);
+    }
+    .site-name span { color: var(--text-soft); font-weight: 400; font-style: italic; }
+    nav { display: flex; gap: 2rem; font-size: 0.88rem; color: var(--text-soft); }
+    nav a { color: inherit; text-decoration: none; }
+    nav a:hover { color: var(--espresso); }
+    nav a.active { color: var(--espresso); font-weight: 500; }
+
+    /* ── PAGE HEADER ── */
+    .page-header {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 5rem 2rem 2rem;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .page-header.visible { opacity:1; transform:translateY(0); }
+
+    .eyebrow {
+      font-size: 0.72rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--text-lighter);
+      margin-bottom: 1rem;
+    }
+    .page-header h1 {
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: clamp(2.5rem,5vw,4.5rem);
+      font-weight: 400;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      max-width: 700px;
+    }
+    .page-header h1 em { font-style: italic; color: var(--text-soft); }
+
+    /* ── CONSTELLATION (sticky) ── */
+    .constellation-wrap {
+      position: sticky;
+      top: 52px;
+      z-index: 100;
+      background: var(--paper);
+      border-bottom: 1px solid var(--border);
+      padding: 1.25rem 0 0.9rem;
+    }
+    .constellation-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+    .constellation-header {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      margin-bottom: 0.65rem;
+    }
+    .constellation-eyebrow {
+      font-size: 0.68rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--text-lighter);
+      white-space: nowrap;
+    }
+    .theme-legend { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .legend-pill {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      padding: 0.18rem 0.6rem;
+      border-radius: 100px;
+      cursor: pointer;
+      transition: opacity 0.2s;
+      user-select: none;
+      border: 1px solid;
+    }
+    .legend-pill[data-theme="debugging"]{ background:var(--c-debugging-bg); color:var(--c-debugging); border-color:var(--c-debugging); }
+    .legend-pill[data-theme="systems"]  { background:var(--c-systems-bg);   color:var(--c-systems);   border-color:var(--c-systems); }
+    .legend-pill[data-theme="equity"]   { background:var(--c-equity-bg);    color:var(--c-equity);    border-color:var(--c-equity); }
+    .legend-pill[data-theme="making"]   { background:var(--c-making-bg);    color:var(--c-making);    border-color:var(--c-making); }
+    .legend-pill[data-theme="listening"]{ background:var(--c-listening-bg); color:var(--c-listening); border-color:var(--c-listening); }
+    .legend-pill[data-theme="transfer"] { background:var(--c-transfer-bg);  color:var(--c-transfer);  border-color:var(--c-transfer); }
+    .legend-pill.dimmed { opacity: 0.28; }
+
+    /* 2×6 grid — titles only, no dots */
+    .constellation-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 0.4rem;
+    }
+    .c-tile {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 0.45rem 0.6rem;
+      cursor: pointer;
+      min-width: 0;
+      overflow: hidden;
+      transition: background 0.2s, border-color 0.2s, outline-color 0.2s, opacity 0.2s;
+    }
+    .c-tile-title {
+      font-size: 0.7rem;
+      font-weight: 400;
+      line-height: 1.3;
+      color: var(--espresso);
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+    }
+    /* states */
+    .c-tile.source {
+      background: var(--mist);
+      outline: 1px solid var(--sage);
+    }
+    .c-tile.source .c-tile-title { font-weight: 500; }
+    .c-tile.related-debugging { background: var(--c-debugging-bg); outline: 1px solid var(--c-debugging); }
+    .c-tile.related-systems   { background: var(--c-systems-bg);   outline: 1px solid var(--c-systems); }
+    .c-tile.related-equity    { background: var(--c-equity-bg);    outline: 1px solid var(--c-equity); }
+    .c-tile.related-making    { background: var(--c-making-bg);    outline: 1px solid var(--c-making); }
+    .c-tile.related-listening { background: var(--c-listening-bg); outline: 1px solid var(--c-listening); }
+    .c-tile.related-transfer  { background: var(--c-transfer-bg);  outline: 1px solid var(--c-transfer); }
+
+    /* ── DIVIDER ── */
+    .page-divider { max-width:1200px; margin:0 auto; padding:0 2rem; }
+    .page-divider hr { border:none; border-top:1px solid var(--border); }
+
+    /* ── PROJECT LIST ── */
+    .project-list-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 5rem 6rem;
+      position: relative;
+    }
+
+    .project-row {
+      display: grid;
+      grid-template-columns: 68px 1fr;
+      gap: 0 2rem;
+      padding: 2.75rem 0;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: background 0.3s ease;
+    }
+    .project-row.visible {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.45s ease, transform 0.45s ease, background 0.3s ease;
+    }
+    .project-row:first-child { border-top: 1px solid var(--border); }
+
+    /* source row — soft mist wash */
+    .project-row.source { background: var(--mist); }
+
+    .project-index {
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 2rem;
+      font-weight: 400;
+      color: var(--text-lighter);
+      line-height: 1;
+      padding-top: 0.35rem;
+      text-align: right;
+      padding-right: 0.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .project-meta {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 0.8rem;
+    }
+    .tag-chip {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      padding: 0.2rem 0.6rem;
+      border-radius: 100px;
+      border: 1px solid transparent;
+      transition: border-color 0.2s, filter 0.2s;
+    }
+    .tag-chip[data-tag="debugging"]{ background:var(--c-debugging-bg); color:var(--c-debugging); }
+    .tag-chip[data-tag="systems"]  { background:var(--c-systems-bg);   color:var(--c-systems); }
+    .tag-chip[data-tag="equity"]   { background:var(--c-equity-bg);    color:var(--c-equity); }
+    .tag-chip[data-tag="making"]   { background:var(--c-making-bg);    color:var(--c-making); }
+    .tag-chip[data-tag="listening"]{ background:var(--c-listening-bg); color:var(--c-listening); }
+    .tag-chip[data-tag="transfer"] { background:var(--c-transfer-bg);  color:var(--c-transfer); }
+    .tag-chip.lit { border-color: currentColor; filter: saturate(1.3) brightness(0.88); }
+
+    .status-chip {
+      font-size: 0.68rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 100px;
+      color: var(--text-lighter);
+      background: var(--mist);
+      margin-left: auto;
+    }
+
+    .project-content h2 {
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 1.5rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+    .project-content p {
+      font-size: 0.97rem;
+      line-height: 1.8;
+      color: var(--text-soft);
+      max-width: 620px;
+    }
+
+    /* ── FRAGMENTS ── */
+    .fragment {
+      position: absolute;
+      width: 160px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .fragment.side-right {
+      right: -8px;
+      transform: rotate(-1.8deg) translateY(8px);
+    }
+    .fragment.side-left {
+      left: -8px;
+      transform: rotate(-2.2deg) translateY(8px);
+    }
+    .fragment.visible           { opacity: 1; }
+    .fragment.side-right.visible{ transform: rotate(-1.8deg) translateY(0); }
+    .fragment.side-left.visible { transform: rotate(-2.2deg) translateY(0); }
+
+    .fragment-inner {
+      background: rgba(244,245,243,0.82);
+      border-radius: 4px;
+      padding: 0.7rem 0.8rem;
+    }
+    .fragment-label {
+      font-size: 0.6rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-lighter);
+      margin-bottom: 0.4rem;
+    }
+    .fragment-text {
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--text-soft);
+      font-style: italic;
+    }
+    .fragment-attr {
+      margin-top: 0.45rem;
+      font-size: 0.65rem;
+      color: var(--text-lighter);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--espresso);
+      color: var(--white);
+      text-align: center;
+      padding: 5rem 2rem;
+    }
+    footer .eyebrow { color:rgba(174,191,184,0.6); margin-bottom:1.2rem; }
+    footer h2 {
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: clamp(1.8rem,3.5vw,3rem);
+      font-weight: 400;
+      color: var(--white);
+      max-width: 700px;
+      margin: 0 auto;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+    footer p {
+      margin: 1.2rem auto 0;
+      max-width: 560px;
+      font-size: 1rem;
+      line-height: 1.75;
+      color: rgba(231,238,236,0.75);
+    }
+    footer a.btn-footer {
+      margin-top: 2rem;
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      border-radius: 100px;
+      font-size: 0.9rem;
+      background: var(--mist);
+      color: var(--espresso);
+      text-decoration: none;
+    }
+
+    /* scroll-to pulse */
+    @keyframes rowPulse {
+      0%   { background: var(--mist); }
+      60%  { background: var(--mist); }
+      100% { background: transparent; }
+    }
+    .project-row.pulse { animation: rowPulse 1.4s ease forwards; }
+
+    @media (max-width: 900px) {
+      nav { display: none; }
+      .constellation-grid { grid-template-columns: repeat(3,1fr); }
+      .project-list-wrap { padding: 0 1.5rem 4rem; }
+      .project-row { grid-template-columns: 44px 1fr; gap: 0 1rem; }
+      .fragment { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="site-name" href="index.html">Madeline Burton <span>— learning systems designer</span></a>
+    <nav>
+      <a href="index.html#questions">Questions</a>
+      <a href="work.html" class="active">Work</a>
+      <a href="thinking.html">Thinking in public</a>
+      <a href="about.html">About</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page-header" id="page-header">
+  <div class="eyebrow">Bodies of work</div>
+  <h1>Projects that connect theory, <em>design,</em> and practice</h1>
+</div>
+
+<div class="constellation-wrap">
+  <div class="constellation-inner">
+    <div class="constellation-header">
+      <span class="constellation-eyebrow">Filter</span>
+      <div class="theme-legend" id="theme-legend">
+        <button class="legend-pill" data-theme="debugging">Debugging</button>
+        <button class="legend-pill" data-theme="systems">Systems</button>
+        <button class="legend-pill" data-theme="equity">Equity</button>
+        <button class="legend-pill" data-theme="making">Making</button>
+        <button class="legend-pill" data-theme="listening">Listening</button>
+        <button class="legend-pill" data-theme="transfer">Transfer</button>
+      </div>
+    </div>
+    <div class="constellation-grid" id="constellation-grid"></div>
+  </div>
+</div>
+
+<main>
+  <div class="page-divider"><hr /></div>
+  <div class="project-list-wrap" id="project-list-wrap"></div>
+</main>
+
+<footer>
+  <div class="eyebrow">Back to start</div>
+  <h2>Designing for learning, inquiry, and trust.</h2>
+  <p>Questions, collaborations, and conversations welcome.</p>
+  <a class="btn-footer" href="index.html">← Home</a>
+</footer>
+
+<script>
+const PROJECTS = [
+  { id:0,  index:'01', title:'Coaching for Equity in Computer Science',              tags:['equity','listening'] },
+  { id:1,  index:'02', title:'Reimagining Data Science as Data Storytelling',         tags:['debugging','equity','systems','making'] },
+  { id:2,  index:'03', title:'Objective-Based Teaching and Learning Initiative',      tags:['systems','equity'] },
+  { id:3,  index:'04', title:'Computational & Design Thinking Task Force',            tags:['listening','systems','making'] },
+  { id:4,  index:'05', title:'Computational Design & Artistic Practice',              tags:['making'] },
+  { id:5,  index:'06', title:'Computational Thinking Across PK–12',                   tags:['debugging','systems','equity','transfer'] },
+  { id:6,  index:'07', title:'Debugging as a Pedagogical Practice',                   tags:['debugging'] },
+  { id:7,  index:'08', title:'Designing CS Without Computers (PK–1)',                 tags:['equity','transfer'] },
+  { id:8,  index:'09', title:'Human-Centered iOS App Design Curriculum',              tags:['making','listening','debugging'] },
+  { id:9,  index:'10', title:'Professional Learning Systems for CS Educators',        tags:['equity','transfer'] },
+  { id:10, index:'11', title:'AI, Cognition, and Learning for Teacher Credentialing', tags:['systems','transfer','equity','listening'] },
+  { id:11, index:'12', title:'Departmental Systems Design for PK–12 CS',              tags:['systems','listening'] },
+];
+
+const DESCS = [
+  'A research-practice partnership with the Northern Lights Collaborative translating equity-centered coaching practices into scalable professional learning for CS educators. The work targets shifts in how teachers interpret student thinking — not surface-level strategy adoption.',
+  'A human-centered high school data science curriculum built around interpretation, narrative, and visual communication. Students move through a Fact → Pattern → Implication → Stake framework, culminating in a podcast — an argument made through a medium, not a report submitted to a teacher.',
+  'A schoolwide redesign of grading and reporting around transferable skills, cognitive objectives, and evidence of learning. The initiative concluded, but the documentation endures — a case study in what it takes to redesign assessment culture, and what it costs when institutional conditions aren\'t ready.',
+  'An institutional effort to build shared language and frameworks for computational and design thinking across disciplines and divisions. The design work — the frameworks, facilitation structures, and vocabulary — is the intellectual contribution; the institution is where it was tested.',
+  'Work at the intersection of artistic composition, systems thinking, pattern, and materiality. Murals, wallpaper, peel-and-stick collections, plaster installations — objects that emerge from the same iterative logic as curriculum design, just in a different medium. This is the work that belongs to no institution.',
+  'A developmental framework for computational thinking that extends beyond programming into systems thinking, debugging, design, abstraction, and inquiry. Built to travel across disciplines and grade levels without losing coherence — or becoming a checklist.',
+  'Reframing debugging as a cognitive and emotional learning process — tied to interpretation, persistence, discrepancy noticing, and systems reasoning. The question isn\'t how to fix the error; it\'s what the error is teaching and how a teacher creates conditions for that learning to happen.',
+  'Early childhood computational thinking grounded in embodied learning, play, and human-centered problem solving — without screens. Built for teachers who aren\'t CS specialists, and for children who think with their hands before they think with keyboards.',
+  'An introductory programming curriculum where students learn software development through human-centered design, interaction, and creative problem solving. Syntax is the material, not the point — the point is learning to build for someone other than yourself.',
+  'Long-form professional learning experiences designed for sustained pedagogical growth — not one-day workshops. Built around the idea that teachers need the same conditions for learning that they\'re asked to create for students: time, reflection, community, and genuine challenge.',
+  'Learning experiences for teacher preparation that treat AI as a cognitive, pedagogical, and societal shift — not a classroom toolset to be adopted. The goal is durable understanding of what AI does to thinking, to agency, and to the conditions of learning.',
+  'Building the coherent structures a CS department needs to have an identity — curriculum progression, communication, and institutional understanding of what the field is and why it matters. The invisible architecture that makes everything else legible.',
+];
+
+const FRAGMENT_FALLBACK = [
+  { id:0,  side:'right', label:'Field note',       text:"The teachers who grow the most aren't the ones who learn new strategies. They're the ones who start seeing students differently.",              attr:'coaching debrief 2023' },
+  { id:1,  side:'left',  label:'Observation',      text:'The podcast changed what students were willing to claim. A report is submitted. A podcast is published. The audience changes everything.',     attr:'curriculum notes' },
+  { id:2,  side:'right', label:'Unfinished thought',text:"A project that ends isn't a failure. Sometimes the most useful thing a design leaves behind is documentation of what the institution wasn't ready for yet.", attr:'' },
+  { id:3,  side:'left',  label:'Note',             text:'The framework belongs to the people who use it. The thinking that produced it belongs to whoever did the thinking.',                            attr:'' },
+  { id:4,  side:'right', label:'Studio note',      text:'Ecoprinting taught me something about constraint that I kept trying to teach in CS: the material resists, and the resistance is the lesson.',  attr:'sketchbook 2022' },
+  { id:6,  side:'left',  label:'Working idea',     text:'Three levels: fix it. Understand it. Prevent it. Most teaching stops at the first. The third is where identity forms.',                         attr:'' },
+  { id:8,  side:'right', label:'Observation',      text:'The moment a student realizes their app has to work for someone else — not just compile — is the moment the design thinking starts.',           attr:'' },
+  { id:10, side:'left',  label:'Question',         text:"What does it mean to understand AI well enough to teach well in its presence? Not use it. Not resist it. Think clearly near it.",               attr:'' },
+];
+
+function parseCSV(text) {
+  const lines = text.trim().split('\n');
+  const headers = lines[0].split(',').map(h => h.trim());
+  return lines.slice(1).map(line => {
+    const cols = []; let cur = '', inQ = false;
+    for (let i = 0; i < line.length; i++) {
+      const ch = line[i];
+      if (ch === '"') { inQ = !inQ; }
+      else if (ch === ',' && !inQ) { cols.push(cur); cur = ''; }
+      else { cur += ch; }
+    }
+    cols.push(cur);
+    const obj = {};
+    headers.forEach((h,i) => obj[h] = (cols[i]||'').trim());
+    if (obj.id !== undefined) obj.id = parseInt(obj.id);
+    return obj;
+  });
+}
+
+async function loadCSV(path) {
+  try {
+    const res = await fetch(path);
+    if (!res.ok) throw new Error();
+    return parseCSV(await res.text());
+  } catch { return null; }
+}
+
+// ── BUILD TILES ──
+const grid = document.getElementById('constellation-grid');
+PROJECTS.forEach(p => {
+  const tile = document.createElement('div');
+  tile.className = 'c-tile';
+  tile.dataset.id = p.id;
+  tile.dataset.tags = p.tags.join(',');
+  tile.innerHTML = `<div class="c-tile-title">${p.title}</div>`;
+  grid.appendChild(tile);
+});
+
+// ── BUILD ROWS (status filled in after CSV load) ──
+const listWrap = document.getElementById('project-list-wrap');
+PROJECTS.forEach((p,i) => {
+  const row = document.createElement('div');
+  row.className = 'project-row';
+  row.dataset.id = p.id;
+  row.dataset.tags = p.tags.join(',');
+  row.innerHTML = `
+    <div class="project-index">${p.index}</div>
+    <div class="project-content">
+      <div class="project-meta">
+        ${p.tags.map(t=>`<span class="tag-chip" data-tag="${t}">${t.charAt(0).toUpperCase()+t.slice(1)}</span>`).join('')}
+        <span class="status-chip" data-status-id="${p.id}">—</span>
+      </div>
+      <h2>${p.title}</h2>
+      <p>${DESCS[i]}</p>
+    </div>
+  `;
+  listWrap.appendChild(row);
+});
+
+// ── LOAD DATA AND BUILD FRAGMENTS ──
+Promise.all([
+  loadCSV('projects.csv'),
+  loadCSV('fragments.csv'),
+]).then(([projectsData, fragmentsData]) => {
+
+  // fill statuses
+  const statusMap = {};
+  (projectsData || []).forEach(r => statusMap[r.id] = r.status);
+  if (!projectsData) {
+    // fallback statuses
+    const fallbackStatus = ['Active · NSF RPP','Active · CSTA 2026','Completed','Active','Ongoing','Active','Active','Active','Active','Active','Active','Active'];
+    PROJECTS.forEach((p,i) => statusMap[p.id] = fallbackStatus[i]);
+  }
+  document.querySelectorAll('[data-status-id]').forEach(el => {
+    const s = statusMap[parseInt(el.dataset.statusId)];
+    if (s) el.textContent = s;
+  });
+
+  // build fragments
+  const frags = fragmentsData || FRAGMENT_FALLBACK;
+  const fragMap = {};
+  frags.forEach(f => fragMap[f.id] = f);
+
+  PROJECTS.forEach(p => {
+    const f = fragMap[p.id];
+    if (!f) return;
+    const el = document.createElement('div');
+    el.className = `fragment side-${f.side}`;
+    el.dataset.rowId = p.id;
+    el.innerHTML = `
+      <div class="fragment-inner">
+        <div class="fragment-label">${f.label}</div>
+        <p class="fragment-text">${f.text}</p>
+        ${f.attr ? `<div class="fragment-attr">— ${f.attr}</div>` : ''}
+      </div>
+    `;
+    listWrap.appendChild(el);
+  });
+
+  positionFragments();
+  initFragmentObserver();
+});
+
+// ── POSITION FRAGMENTS (+30px offset) ──
+function positionFragments() {
+  const wrapTop = listWrap.getBoundingClientRect().top + window.scrollY;
+  document.querySelectorAll('.fragment').forEach(frag => {
+    const row = listWrap.querySelector(`.project-row[data-id="${frag.dataset.rowId}"]`);
+    if (!row) return;
+    const rowTop = row.getBoundingClientRect().top + window.scrollY;
+    frag.style.top = (rowTop - wrapTop + row.offsetHeight * 0.15 + 30) + 'px';
+  });
+}
+window.addEventListener('load', positionFragments);
+window.addEventListener('resize', positionFragments);
+
+// ── SCROLL: entrance ──
+const rowEls = () => document.querySelectorAll('.project-row');
+const entranceObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), 50);
+      entranceObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.06 });
+rowEls().forEach(r => entranceObs.observe(r));
+
+function initFragmentObserver() {
+  const fragObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      const frag = listWrap.querySelector(`.fragment[data-row-id="${e.target.dataset.id}"]`);
+      if (!frag) return;
+      if (e.isIntersecting) frag.classList.add('visible');
+      else frag.classList.remove('visible');
+    });
+  }, { threshold: 0.22 });
+  rowEls().forEach(r => fragObs.observe(r));
+}
+
+// ── HOVER RELATIONSHIPS ──
+const tileEls  = () => document.querySelectorAll('.c-tile');
+
+function shared(a, b) { const sb = new Set(b); return a.filter(t => sb.has(t)); }
+
+function applyHighlight(sourceTags, sourceId) {
+  // tiles: source gets warm gray, related tiles get tag color bg, others unchanged
+  tileEls().forEach(tile => {
+    const isSelf = parseInt(tile.dataset.id) === sourceId;
+    tile.classList.remove('source');
+    ['debugging','systems','equity','making','listening','transfer'].forEach(t => tile.classList.remove('related-'+t));
+
+    if (isSelf) {
+      tile.classList.add('source');
+    } else {
+      const tileTags = tile.dataset.tags.split(',');
+      const sh = shared(sourceTags, tileTags);
+      if (sh.length > 0) {
+        tile.classList.add('related-' + sh[0]);
+      }
+      // non-related: no change, no dimming
+    }
+  });
+
+  // rows: source gets mist wash, related chips light up, no dimming anywhere
+  rowEls().forEach(row => {
+    const rowTags = row.dataset.tags.split(',');
+    const sh = shared(sourceTags, rowTags);
+    const isSelf = parseInt(row.dataset.id) === sourceId;
+    row.classList.remove('source');
+    row.querySelectorAll('.tag-chip').forEach(c => c.classList.remove('lit'));
+
+    if (isSelf) {
+      row.classList.add('source');
+    } else if (sh.length > 0) {
+      sh.forEach(tag => {
+        row.querySelectorAll(`.tag-chip[data-tag="${tag}"]`).forEach(c => c.classList.add('lit'));
+      });
+    }
+    // unrelated rows: no change
+  });
+}
+
+function clearHighlight() {
+  tileEls().forEach(t => {
+    t.classList.remove('source');
+    ['debugging','systems','equity','making','listening','transfer'].forEach(tag => t.classList.remove('related-'+tag));
+  });
+  rowEls().forEach(r => {
+    r.classList.remove('source');
+    r.querySelectorAll('.tag-chip').forEach(c => c.classList.remove('lit'));
+  });
+}
+
+grid.addEventListener('mouseover', e => {
+  const tile = e.target.closest('.c-tile');
+  if (tile) applyHighlight(tile.dataset.tags.split(','), parseInt(tile.dataset.id));
+});
+grid.addEventListener('mouseleave', clearHighlight);
+
+grid.addEventListener('click', e => {
+  const tile = e.target.closest('.c-tile');
+  if (!tile) return;
+  const id = parseInt(tile.dataset.id);
+  const row = listWrap.querySelector(`.project-row[data-id="${id}"]`);
+  if (!row) return;
+
+  // account for sticky nav + constellation height
+  const navH = document.querySelector('.nav').offsetHeight;
+  const constH = document.querySelector('.constellation-wrap').offsetHeight;
+  const rowTop = row.getBoundingClientRect().top + window.scrollY;
+  window.scrollTo({ top: rowTop - navH - constH - 16, behavior: 'smooth' });
+
+  // pulse highlight after scroll lands
+  setTimeout(() => {
+    row.classList.remove('pulse');
+    void row.offsetWidth; // reflow to restart animation
+    row.classList.add('pulse');
+    setTimeout(() => row.classList.remove('pulse'), 1500);
+  }, 400);
+});
+
+listWrap.addEventListener('mouseover', e => {
+  const row = e.target.closest('.project-row');
+  if (row) applyHighlight(row.dataset.tags.split(','), parseInt(row.dataset.id));
+});
+listWrap.addEventListener('mouseleave', clearHighlight);
+
+// ── LEGEND FILTER ──
+let activeTheme = null;
+document.querySelectorAll('.legend-pill').forEach(pill => {
+  pill.addEventListener('click', () => {
+    const theme = pill.dataset.theme;
+    if (activeTheme === theme) {
+      activeTheme = null;
+      clearHighlight();
+      document.querySelectorAll('.legend-pill').forEach(p => p.classList.remove('dimmed'));
+    } else {
+      activeTheme = theme;
+      document.querySelectorAll('.legend-pill').forEach(p => p.classList.toggle('dimmed', p.dataset.theme !== theme));
+      applyHighlight([theme], -1);
+    }
+  });
+});
+
+// ── ENTRANCE ──
+requestAnimationFrame(() => setTimeout(() => document.getElementById('page-header').classList.add('visible'), 80));
+</script>
+</body>
+</html>

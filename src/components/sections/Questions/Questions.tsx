@@ -1,23 +1,26 @@
 import { guidingQuestions } from '../../../data/content'
-import Eyebrow from '../../ui/Eyebrow/Eyebrow'
 import styles from './Questions.module.css'
 
 export default function Questions() {
   return (
     <section id="questions" className={styles.section}>
       <div className={styles.inner}>
-        <div>
-          <Eyebrow>Guiding questions</Eyebrow>
-          <h2 className={styles.heading}>The questions underneath the work</h2>
+        <div className={styles.header}>
+          <div>
+            <p className={styles.eyebrow}>Guiding questions</p>
+            <h2 className={styles.heading}>The questions underneath the work</h2>
+          </div>
           <p className={styles.description}>
-            My projects change, but these questions keep showing up. They are the throughline
-            across teaching, research-practice partnerships, curriculum design, coaching, and art.
+            My projects change; these questions keep showing up. They are the throughline across
+            teaching, curriculum design, coaching, research-practice partnerships, and art.
           </p>
         </div>
-        <ul className={styles.questionGrid}>
-          {guidingQuestions.map((question) => (
-            <li key={question} className={styles.questionCard}>
-              <p>{question}</p>
+
+        <ul className={styles.grid}>
+          {guidingQuestions.map(({ num, text }) => (
+            <li key={num} className={styles.cell}>
+              <p className={styles.num}>{num}</p>
+              <p>{text}</p>
             </li>
           ))}
         </ul>

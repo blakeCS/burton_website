@@ -1,0 +1,80 @@
+.section {
+  background: var(--mist);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.eyebrow {
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--text-lighter);
+  margin-bottom: 1rem;
+}
+
+.heading {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.4rem;
+}
+
+.chip {
+  background: var(--white);
+  border: 1px solid var(--border-strong);
+  border-radius: 100px;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.82rem;
+  color: var(--espresso);
+}
+
+.bio {
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: var(--text-soft);
+}
+
+.actions {
+  margin-top: 1.4rem;
+}
+
+.btnGhost {
+  display: inline-block;
+  padding: 0.75rem 1.35rem;
+  border-radius: 100px;
+  font-size: 0.9rem;
+  font-weight: 400;
+  background: transparent;
+  color: var(--espresso);
+  border: 1px solid var(--border-strong);
+}
+
+.btnGhost:hover {
+  background: rgba(174, 191, 184, 0.18);
+}
+
+@media (max-width: 900px) {
+  .inner {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}

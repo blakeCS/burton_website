@@ -1,119 +1,158 @@
 export const navLinks = [
   { label: 'Questions', href: '#questions' },
   { label: 'Work', href: '#work' },
-  { label: 'Writing', href: '#writing' },
-  { label: 'CV', href: '#cv' },
+  { label: 'Thinking in public', href: '#thinking' },
+  { label: 'About', href: '#about' },
   { label: 'Contact', href: '#contact' },
 ] as const
 
-export const focusAreas = [
+export const gravityItems = [
   {
-    icon: '◌',
-    title: 'AI, cognition, and learning',
+    botanical: '/Yarrow.png',
+    title: 'Surfacing the invisible',
     description:
-      'How should educators understand AI as a context for judgment, agency, cognition, and good teaching — not just as a collection of tools?',
+      "Technology, computation, and design as tools for revealing what's hidden in systems, in learning, in communities.",
   },
   {
-    icon: '⌁',
-    title: 'Computational learning systems',
-    description:
-      'How do debugging, systems thinking, design, and computation develop across PK–12 and teacher learning environments?',
-  },
-  {
-    icon: '✦',
+    botanical: '/Daisy.png',
     title: 'Making as inquiry',
     description:
-      'How do artistic practice, curriculum design, and computational thinking all function as ways of building, testing, and revising ideas?',
+      'Artistic practice, curriculum design, and computational thinking as parallel forms of building, testing, and revising ideas.',
   },
-] as const
+  {
+    botanical: '/Lupine.png',
+    title: 'Technology in service of people',
+    description:
+      'How AI, computation, and digital tools deepen thinking, expand participation, and strengthen communities — when used with intention.',
+  },
+  {
+    botanical: '/Anise Hyssop.png',
+    title: 'Trust as infrastructure',
+    description:
+      'Learning, coaching, and institutional change all depend on relational conditions that have to be built before anything else works.',
+  },
+]
 
 export const guidingQuestions = [
-  'How do people learn to debug complex systems, not just correct isolated errors?',
-  'What does computational literacy mean when AI can generate plausible answers?',
-  'How can learning environments build agency rather than dependence on tools?',
-  'How do teachers develop new ways of interpreting student thinking and designing for access?',
-  'What can artistic practice teach us about iteration, constraint, composition, and meaning-making?',
-  'How do ideas move across contexts without becoming diluted or merely performative?',
+  {
+    num: '01',
+    text: 'How do people learn to debug — and what does the move from fix it to understand it to prevent it actually require of a teacher?',
+  },
+  {
+    num: '02',
+    text: 'What does computational literacy mean when AI can generate a plausible answer to almost anything?',
+  },
+  {
+    num: '03',
+    text: 'What does it mean to listen to a learner — and how does that kind of attention change what a teacher designs?',
+  },
+  {
+    num: '04',
+    text: 'What can artistic practice, constraint, and iteration teach us about how ideas get made and revised?',
+  },
+  {
+    num: '05',
+    text: 'Who gets to see themselves as a computer scientist, and what does curriculum have to do to change that?',
+  },
+  {
+    num: '06',
+    text: 'How do ideas travel across contexts — from a classroom to a school to a field — without losing the thing that made them matter?',
+  },
 ] as const
 
 export const projects = [
   {
-    tags: ['Curriculum design', 'Higher education', 'AI literacy'],
+    slug: 'ai-cognition-learning',
+    workPageId: 10,
+    tags: ['Curriculum design', 'AI literacy', 'Teacher preparation'],
     title: 'AI, Cognition, and Learning for Teacher Credentialing',
     description:
-      'Collaborative curriculum design for PK–12 teacher preparation, focused on AI, cognition, and learning rather than tool adoption or hype-driven implementation.',
+      'Collaborative curriculum design for PK–12 teacher preparation focused on AI, cognition, and learning — rather than tool adoption or hype-driven implementation. Built for durable understanding across institutional contexts.',
+    featured: true,
   },
   {
-    tags: ['Systems design', 'CS education', 'Developmental progression'],
+    slug: 'computational-thinking-pk12',
+    workPageId: 5,
+    tags: ['CS education', 'Systems design'],
     title: 'Computational Thinking Across PK–12',
     description:
-      'Designing coherent pathways that connect unplugged learning, debugging, systems thinking, human-centered design, and programming across grade levels.',
+      'Coherent pathways connecting unplugged learning, debugging, systems thinking, human-centered design, and programming across grade levels.',
+    featured: false,
   },
   {
-    tags: ['Professional learning', 'Equity', 'Teacher development'],
-    title: 'Coaching for Equity in Computer Science',
+    slug: 'coaching-equity-cs',
+    workPageId: 0,
+    tags: ['Professional learning', 'Equity'],
+    title: 'Coaching for Equity in CS',
     description:
-      'Designing asynchronous and facilitated learning experiences that help educators move beyond strategy adoption toward deeper shifts in interpretation and practice.',
+      'Learning experiences that help educators move beyond strategy adoption toward deeper shifts in how they interpret student thinking.',
+    featured: false,
   },
   {
-    tags: ['Learning sciences', 'CS education', 'Failure'],
+    slug: 'debugging-pedagogical-practice',
+    workPageId: 6,
+    tags: ['Learning sciences', 'Pedagogy'],
     title: 'Debugging as a Pedagogical Practice',
     description:
-      'Exploring debugging as a way learners notice discrepancies, test assumptions, regulate frustration, and develop more sophisticated relationships with uncertainty.',
+      'Exploring debugging as a way learners notice discrepancies, test assumptions, regulate frustration, and develop relationships with uncertainty.',
+    featured: false,
   },
   {
+    slug: 'computational-design-making',
+    workPageId: 4,
     tags: ['Design', 'Art', 'Computation'],
-    title: 'Computational Design and Human-Centered Making',
+    title: 'Computational Design and Making',
     description:
-      'Connecting artistic practice, muralistic wallpaper design, and computational thinking through pattern, constraint, iteration, composition, and audience.',
-  },
-  {
-    tags: ['Leadership', 'Strategy', 'Curriculum systems'],
-    title: 'Departmental and Institutional Systems Design',
-    description:
-      'Building structures, language, and curricular systems that help schools understand computer science as design, systems thinking, and human-centered problem solving.',
+      'Connecting artistic practice and computational thinking through pattern, constraint, iteration, composition, and audience.',
+    featured: false,
   },
 ] as const
 
-export const writingCategories = [
+export const thinkingCategories: {
+  botanical: string
+  title: string
+  entries: { label: string; title: string }[]
+  footerLabel: string
+}[] = [
   {
-    icon: '◇',
+    botanical: '/Poppy Small.png',
+    title: 'Essays & posts',
+    entries: [
+      { label: 'Recent', title: 'What debugging teaches us about how people learn' },
+      { label: 'Recent', title: 'CS without computers: why unplugged still matters' },
+      { label: 'Recent', title: 'AI and judgment: what educators need to understand first' },
+    ],
+    footerLabel: 'All essays & posts →',
+  },
+  {
+    botanical: '/Wheat.png',
     title: 'Publications',
-    description:
-      'AERA paper, research-practice partnership contributions, and future scholarly writing.',
+    entries: [
+      { label: 'AERA 2024', title: 'Research-practice partnership contributions in CS education' },
+      {
+        label: 'In progress',
+        title: 'Scholarly writing at the intersection of CS education, learning science, and equitable design.',
+      },
+    ],
+    footerLabel: 'All publications →',
   },
   {
-    icon: '✎',
-    title: 'Essays',
-    description:
-      'Parent- and educator-facing writing about CS without computers, debugging as a life skill, AI and judgment, and technology as human design.',
-  },
-  {
-    icon: '↗',
+    botanical: '/Yarrow.png',
     title: 'Resources',
-    description:
-      'Talk slides, workshop materials, curriculum frameworks, and practical tools for educators.',
+    entries: [
+      { label: 'Curriculum', title: 'PK–12 computational thinking framework' },
+      { label: 'Workshop', title: 'Talk slides and facilitation guides' },
+      { label: 'Tools', title: 'Practical tools for CS educators' },
+    ],
+    footerLabel: 'All resources →',
   },
-] as const
+]
 
-export const cvHighlights = [
-  { label: 'Degrees', value: 'M.S. CS + M.Ed.' },
-  { label: 'Research', value: 'AERA + NSF RPP' },
-  { label: 'Conferences', value: 'CSTA · LEAD · Empower:MN' },
-  { label: 'Practice', value: 'PK–12 CS leadership' },
-] as const
-
-export const speakingEngagements = [
-  {
-    venue: 'CSTA',
-    description: 'Annual presentations and workshops for CS educators.',
-  },
-  {
-    venue: 'UMN LEAD Conference',
-    description: 'Workshops on AI, cognition, learning, and teacher development.',
-  },
-  {
-    venue: 'Empower:MN',
-    description: 'Professional learning focused on educators, systems, and emerging technologies.',
-  },
+export const cvChips = [
+  'M.S. Computer Science',
+  'M.Ed.',
+  'AERA',
+  'NSF RPP',
+  'CSTA',
+  'PK–12 CS leadership',
 ] as const
