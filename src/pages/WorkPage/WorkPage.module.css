@@ -129,7 +129,7 @@
 
 .projectRow {
   display: grid;
-  grid-template-columns: 68px 1fr;
+  grid-template-columns: 68px 1fr auto;
   gap: 0 2rem;
   padding: 2.75rem 0;
   border-bottom: 1px solid var(--border);
@@ -196,7 +196,8 @@
   border-radius: 100px;
   color: var(--text-lighter);
   background: var(--mist);
-  margin-left: auto;
+  align-self: start;
+  white-space: nowrap;
 }
 
 .projectContent h2 {
@@ -292,6 +293,6 @@
 @media (max-width: 900px) {
   .constellationGrid { grid-template-columns: repeat(3, 1fr); }
   .listWrap { padding: 0 1.5rem 4rem; }
-  .projectRow { grid-template-columns: 44px 1fr; gap: 0 1rem; }
+  .projectRow { grid-template-columns: 44px 1fr auto; gap: 0 1rem; }
   .fragment { display: none; }
 }

@@ -261,11 +261,11 @@ export default function WorkPage() {
                         {tag.charAt(0).toUpperCase() + tag.slice(1)}
                       </span>
                     ))}
-                    <span className={styles.statusChip}>{p.status}</span>
                   </div>
                   <h2>{p.title}</h2>
                   <p>{p.description}</p>
                 </div>
+                <span className={styles.statusChip}>{p.status}</span>
               </div>
             )
           })}
