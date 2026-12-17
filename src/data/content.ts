@@ -36,15 +36,15 @@ export const gravityItems = [
 export const guidingQuestions = [
   {
     num: '01',
-    text: 'How do people learn to debug — and what does the move from fix it to understand it to prevent it actually require of a teacher?',
+    text: 'How do ideas lose their meaning as they travel, and what would it take to carry them whole?',
   },
   {
     num: '02',
-    text: 'What does computational literacy mean when AI can generate a plausible answer to almost anything?',
+    text: 'How do we make space for not-knowing-yet in a world that mistakes fluency for understanding?',
   },
   {
     num: '03',
-    text: 'What does it mean to listen to a learner — and how does that kind of attention change what a teacher designs?',
+    text: 'What would it mean to treat the people inside a system as its most important data?',
   },
   {
     num: '04',
@@ -56,7 +56,7 @@ export const guidingQuestions = [
   },
   {
     num: '06',
-    text: 'How do ideas travel across contexts — from a classroom to a school to a field — without losing the thing that made them matter?',
+    text: 'What would it look like to treat a classroom as a garden, attentive to conditions rather than in control of outcomes?',
   },
 ] as const
 

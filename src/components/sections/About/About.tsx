@@ -24,7 +24,7 @@ export default function About() {
           </p>
           <div className={styles.actions}>
             <a className={styles.btnGhost} href="mailto:madeline@madelineburton.net">
-              Full CV &amp; about →
+              Get in touch →
             </a>
           </div>
         </div>

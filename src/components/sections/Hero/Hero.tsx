@@ -10,20 +10,19 @@ export default function Hero() {
         </h1>
         <div className={styles.body}>
           <p className={styles.lead}>
-            My work sits at the intersection of{' '}
-            <strong>computer science education</strong>, cognitive science, human-centered
-            design, and artistic practice. I design learning environments, curriculum systems,
-            and professional learning experiences that help people think with more clarity in a
-            computational world.
+            I am drawn to invisible patterns; the relationship between wind and branches, a plant
+            pressed into paper, the way a student's confusion reveals the structure of an idea.
+            My work is an ongoing attempt to give these patterns language and form, and invite
+            others to explore with me — and build from — what was always there.
           </p>
           <p className={styles.lead}>
-            I am especially interested in how people learn to debug, build systems, and make
-            meaning — from early childhood classrooms to teacher education to AI literacy.
+            Design, for me, is an act of listening. Of collecting stories, noticing what's
+            underneath them, and building systems that connect and empower the people inside them.
           </p>
         </div>
         <div className={styles.buttonRow}>
           <a className={styles.btnPrimary} href="#questions">Start with the questions →</a>
-          <a className={styles.btnGhost} href="#about">About &amp; CV</a>
+          <a className={styles.btnGhost} href="#about">About</a>
         </div>
       </div>
 

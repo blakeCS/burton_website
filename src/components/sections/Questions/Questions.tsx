@@ -7,12 +7,10 @@ export default function Questions() {
       <div className={styles.inner}>
         <div className={styles.header}>
           <div>
-            <p className={styles.eyebrow}>Guiding questions</p>
-            <h2 className={styles.heading}>The questions underneath the work</h2>
+            <h2 className={styles.heading}>Guiding Questions</h2>
           </div>
           <p className={styles.description}>
-            My projects change; these questions keep showing up. They are the throughline across
-            teaching, curriculum design, coaching, research-practice partnerships, and art.
+            It is my impulse to try to solve things - looking at situations and trying to make them better... but some questions resist that. And sitting with them turns out to be the point. Here are a few I'm committing to.
           </p>
         </div>
 

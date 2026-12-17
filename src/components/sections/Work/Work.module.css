@@ -19,7 +19,7 @@
 }
 
 .header {
-  display: grid;
+
   grid-template-columns: 0.75fr 1.25fr;
   gap: 4rem;
   align-items: end;

@@ -4,7 +4,6 @@ import styles from './Navbar.module.css'
 const NAV_ITEMS = [
   { label: 'Questions',         sectionHash: '#questions' },
   { label: 'Work',              href: '/work' },
-  { label: 'Thinking in public',sectionHash: '#thinking' },
   { label: 'About',             sectionHash: '#about' },
   { label: 'Contact',           sectionHash: '#contact' },
 ] as const

@@ -9,11 +9,6 @@ export default function Work() {
         <p className={styles.eyebrow}>Bodies of work</p>
         <div className={styles.header}>
           <h2 className={styles.heading}>Projects that connect theory, design, and practice</h2>
-          <p className={styles.description}>
-            Not a traditional portfolio — a record of recurring problems worked from different
-            angles: learning systems, computational thinking, AI literacy, professional learning,
-            and design.
-          </p>
         </div>
 
         <ul className={styles.grid}>
