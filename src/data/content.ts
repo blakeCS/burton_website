@@ -8,13 +8,13 @@ export const navLinks = [
 
 export const gravityItems = [
   {
-    botanical: '/Yarrow.png',
+    botanical: '/fullYarrow.jpeg',
     title: 'Surfacing the invisible',
     description:
       "Technology, computation, and design as tools for revealing what's hidden in systems, in learning, in communities.",
   },
   {
-    botanical: '/Daisy.png',
+    botanical: '/fullDaisy.jpeg',
     title: 'Making as inquiry',
     description:
       'Artistic practice, curriculum design, and computational thinking as parallel forms of building, testing, and revising ideas.',

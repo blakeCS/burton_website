@@ -106,19 +106,18 @@
 }
 
 .gravityIcon {
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2.75rem;
   flex-shrink: 0;
-  border-radius: 50%;
-  overflow: hidden;
-  margin-top: 2px;
+  align-self: stretch;
+  min-height: 3.25rem;
 }
 
 .botanicalImg {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center;
+  object-fit: contain;
+  object-position: center top;
+  mix-blend-mode: multiply; /* drops the white paper of the JPEG drawings */
 }
 
 .gravityLabel {
