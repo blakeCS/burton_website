@@ -5,7 +5,7 @@ export default function Footer() {
     <footer id="contact" className={styles.footer}>
       <p className={styles.eyebrow}>Contact</p>
       <h2 className={styles.heading}>
-        I'm interested in collaborations that take teaching seriously.
+        Let's think through something together.
       </h2>
       <p className={styles.description}>
         Curriculum design, research-practice partnerships, professional learning, AI and
