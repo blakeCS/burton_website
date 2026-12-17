@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { cvChips } from '../../../data/content'
 import styles from './About.module.css'
 
@@ -23,9 +24,9 @@ export default function About() {
             between the architecture of how people learn and the texture of what they make.
           </p>
           <div className={styles.actions}>
-            <a className={styles.btnGhost} href="mailto:madeline@madelineburton.net">
-              Get in touch →
-            </a>
+            <Link className={styles.btnGhost} to="/about">
+              Full CV &amp; about →
+            </Link>
           </div>
         </div>
       </div>

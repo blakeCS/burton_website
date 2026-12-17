@@ -1,0 +1,263 @@
+/* ── PAGE HEADER ── */
+.pageHeader {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 5rem 2rem 3.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 160px;
+  gap: 3rem;
+  align-items: center;
+}
+
+.eyebrow {
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--text-lighter);
+  margin-bottom: 1rem;
+}
+
+.statement { max-width: 720px; }
+
+.lede {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: clamp(1.2rem, 1.9vw, 1.45rem);
+  line-height: 1.6;
+  color: var(--espresso);
+}
+.lede + .lede { margin-top: 1.1rem; }
+
+.botanical {
+  width: 160px;
+  height: 340px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  opacity: 0.9;
+}
+
+/* ── DESIGN LANGUAGE ── */
+.language {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 2rem 4rem;
+}
+.languageHead {
+  display: flex;
+  align-items: baseline;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+  padding: 2.4rem 0 1.6rem;
+  border-top: 1px solid var(--border-strong);
+}
+.languageIntro {
+  font-size: 0.85rem;
+  color: var(--text-lighter);
+}
+.principles {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.8rem 2.4rem;
+}
+.principle h3 {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 500;
+  line-height: 1.25;
+  margin: 0.7rem 0 0.35rem;
+}
+.principle p {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--text-soft);
+}
+.num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 1.5px solid;
+  border-radius: 50%;
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 0.95rem;
+}
+
+/* ── CV: label column + entries ── */
+.cv {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 2rem 6rem;
+}
+
+.section {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 2rem;
+  padding: 2.4rem 0;
+  border-top: 1px solid var(--border-strong);
+}
+
+.label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--text-lighter);
+  padding-top: 0.35rem;
+}
+
+.entries {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2rem;
+  align-items: baseline;
+}
+
+.entryTitle {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.entryOrg {
+  font-size: 0.9rem;
+  color: var(--c-systems);
+  margin-top: 0.1rem;
+}
+
+.entryNote {
+  font-size: 0.93rem;
+  line-height: 1.65;
+  color: var(--text-soft);
+  margin-top: 0.35rem;
+  max-width: 600px;
+}
+
+.entryLink {
+  display: inline-block;
+  margin-top: 0.3rem;
+  font-size: 0.85rem;
+  color: var(--c-systems);
+}
+.entryLink:hover { color: var(--espresso); }
+
+.years {
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  color: var(--text-lighter);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.upcoming {
+  margin-left: 0.6rem;
+  padding: 0.1rem 0.55rem;
+  border-radius: 100px;
+  background: var(--c-transfer-bg);
+  color: var(--c-transfer);
+  font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.65rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  vertical-align: 0.25em;
+}
+
+/* ── BAND: three columns ── */
+.band {
+  background: var(--mist);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.bandInner {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 4rem 2rem 4.5rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3rem;
+}
+
+/* Recognition + education: quiet, two short lists */
+.closing {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2.6rem 2rem 3.2rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3rem;
+}
+.compactLabel {
+  font-size: 0.66rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--text-lighter);
+  margin-bottom: 0.7rem;
+}
+.compact ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--espresso);
+}
+.compactOrg { color: var(--text-lighter); }
+
+.colLabel {
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--text-lighter);
+  padding-bottom: 0.9rem;
+  margin-bottom: 1.3rem;
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.colList {
+  display: flex;
+  flex-direction: column;
+  gap: 1.3rem;
+}
+
+.colTitle {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.colSub {
+  font-size: 0.85rem;
+  color: var(--c-systems);
+  margin-top: 0.15rem;
+}
+
+.colNote {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--text-soft);
+  margin-top: 0.3rem;
+}
+
+@media (max-width: 760px) {
+  .bandInner { grid-template-columns: 1fr; gap: 2.5rem; }
+  .closing { grid-template-columns: 1fr; gap: 1.8rem; }
+  .principles { grid-template-columns: 1fr 1fr; }
+  .pageHeader { grid-template-columns: 1fr; }
+  .botanical { display: none; }
+  .section { grid-template-columns: 1fr; gap: 1rem; }
+  .entry { grid-template-columns: 1fr; gap: 0.2rem; }
+  .years { order: -1; }
+}
