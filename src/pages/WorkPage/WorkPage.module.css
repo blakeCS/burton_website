@@ -129,7 +129,7 @@
 
 .projectRow {
   display: grid;
-  grid-template-columns: 68px 1fr auto;
+  grid-template-columns: 72px minmax(0, 1fr);
   gap: 0 2rem;
   padding: 2.75rem 0;
   border-bottom: 1px solid var(--border);
@@ -154,65 +154,80 @@
 .projectRow.pulse { animation: rowPulse 1.4s ease forwards; }
 
 .projectIndex {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.9rem;
+  padding-top: 0.15rem;
+}
+.projectIndex > span:first-child {
   font-family: 'EB Garamond', Georgia, serif;
   font-size: 2rem;
-  font-weight: 400;
-  color: var(--text-lighter);
   line-height: 1;
-  padding-top: 0.35rem;
-  text-align: right;
-  padding-right: 0.5rem;
+  color: var(--text-soft);
   letter-spacing: -0.02em;
 }
 
-.projectMeta {
+/* Thread signature: 2 columns × 3 rows, one slot per thread */
+.signature {
+  display: grid;
+  grid-template-columns: repeat(2, 22px);
+  gap: 4px 5px;
+}
+.sigCell {
+  height: 5px;
+  border-radius: 1px;
+  background: var(--border);
+  transition: filter 0.2s, transform 0.2s;
+}
+.sigOn[data-tag="debugging"] { background: var(--c-debugging); }
+.sigOn[data-tag="systems"]   { background: var(--c-systems); }
+.sigOn[data-tag="equity"]    { background: var(--c-equity); }
+.sigOn[data-tag="making"]    { background: var(--c-making); }
+.sigOn[data-tag="listening"] { background: var(--c-listening); }
+.sigOn[data-tag="transfer"]  { background: var(--c-transfer); }
+.sigLit { transform: scaleY(1.6); filter: saturate(1.3); }
+
+/* Leaves the right margin clear for the floating note fragments */
+.projectContent { max-width: 760px; }
+
+.projectHead {
   display: flex;
-  gap: 0.4rem;
-  flex-wrap: wrap;
-  align-items: center;
-  margin-bottom: 0.8rem;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1.5rem;
+  margin-bottom: 0.75rem;
 }
-
-.tagChip {
-  font-size: 0.68rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  padding: 0.2rem 0.6rem;
-  border-radius: 100px;
-  border: 1px solid transparent;
-  transition: border-color 0.2s, filter 0.2s;
-}
-.tagChip[data-tag="debugging"] { background: var(--c-debugging-bg); color: var(--c-debugging); }
-.tagChip[data-tag="systems"]   { background: var(--c-systems-bg);   color: var(--c-systems); }
-.tagChip[data-tag="equity"]    { background: var(--c-equity-bg);    color: var(--c-equity); }
-.tagChip[data-tag="making"]    { background: var(--c-making-bg);    color: var(--c-making); }
-.tagChip[data-tag="listening"] { background: var(--c-listening-bg); color: var(--c-listening); }
-.tagChip[data-tag="transfer"]  { background: var(--c-transfer-bg);  color: var(--c-transfer); }
-.tagChip.lit { border-color: currentColor; filter: saturate(1.3) brightness(0.88); }
-
-.statusChip {
-  font-size: 0.68rem;
-  padding: 0.2rem 0.6rem;
-  border-radius: 100px;
+.status {
+  font-size: 0.78rem;
   color: var(--text-lighter);
-  background: var(--mist);
-  align-self: start;
   white-space: nowrap;
 }
 
 .projectContent h2 {
   font-family: 'EB Garamond', Georgia, serif;
-  font-size: 1.5rem;
+  font-size: 1.6rem;
   font-weight: 500;
   letter-spacing: -0.02em;
   line-height: 1.2;
-  margin-bottom: 0.75rem;
 }
 .projectContent p {
   font-size: 0.97rem;
   line-height: 1.8;
   color: var(--text-soft);
 }
+.projectContent .threads {
+  margin-top: 0.9rem;
+  font-size: 0.8rem;
+  color: var(--text-lighter);
+}
+.threadName { transition: color 0.2s; }
+.threadName.lit[data-tag="debugging"] { color: var(--c-debugging); }
+.threadName.lit[data-tag="systems"]   { color: var(--c-systems); }
+.threadName.lit[data-tag="equity"]    { color: var(--c-equity); }
+.threadName.lit[data-tag="making"]    { color: var(--c-making); }
+.threadName.lit[data-tag="listening"] { color: var(--c-listening); }
+.threadName.lit[data-tag="transfer"]  { color: var(--c-transfer); }
 
 /* ── FRAGMENTS ── */
 .fragment {
@@ -290,9 +305,14 @@
   text-decoration: none;
 }
 
+@media (min-width: 1340px) {
+  .fragmentLeft { left: -64px; }
+}
+
 @media (max-width: 900px) {
   .constellationGrid { grid-template-columns: repeat(3, 1fr); }
   .listWrap { padding: 0 1.5rem 4rem; }
-  .projectRow { grid-template-columns: 44px 1fr auto; gap: 0 1rem; }
+  .projectRow { grid-template-columns: 52px minmax(0, 1fr); gap: 0 1rem; }
+  .projectHead { flex-direction: column; gap: 0.3rem; }
   .fragment { display: none; }
 }

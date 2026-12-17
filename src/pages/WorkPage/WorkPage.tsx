@@ -41,6 +41,26 @@ function tileClass(projectId: number, projectTags: Tag[], hl: HighlightState | n
   return styles.tile
 }
 
+// A fixed 2×3 grid with one slot per thread, in ALL_TAGS order. A project's
+// threads are filled in their color, so projects can be compared at a glance.
+function ThreadSignature({ tags, lit }: { tags: Tag[]; lit: Tag[] }) {
+  return (
+    <span className={styles.signature} aria-hidden="true">
+      {ALL_TAGS.map(tag => (
+        <span
+          key={tag}
+          data-tag={tag}
+          className={[
+            styles.sigCell,
+            tags.includes(tag) ? styles.sigOn : '',
+            lit.includes(tag) ? styles.sigLit : '',
+          ].join(' ')}
+        />
+      ))}
+    </span>
+  )
+}
+
 // ── Component ──────────────────────────────────────────────────────────────
 
 export default function WorkPage() {
@@ -249,23 +269,31 @@ export default function WorkPage() {
                 data-id={p.id}
                 onMouseEnter={() => handleTileHover(p.id, p.tags)}
               >
-                <div className={styles.projectIndex}>{p.index}</div>
+                <div className={styles.projectIndex}>
+                  <span>{p.index}</span>
+                  <ThreadSignature tags={p.tags} lit={shared} />
+                </div>
                 <div className={styles.projectContent}>
-                  <div className={styles.projectMeta}>
-                    {p.tags.map(tag => (
-                      <span
-                        key={tag}
-                        className={`${styles.tagChip} ${shared.includes(tag) ? styles.lit : ''}`}
-                        data-tag={tag}
-                      >
-                        {tag.charAt(0).toUpperCase() + tag.slice(1)}
+                  <div className={styles.projectHead}>
+                    <h2>{p.title}</h2>
+                    <span className={styles.status}>{p.status}</span>
+                  </div>
+                  <p>{p.description}</p>
+                  <p className={styles.threads}>
+                    Threads:{' '}
+                    {p.tags.map((tag, j) => (
+                      <span key={tag}>
+                        <span
+                          className={`${styles.threadName} ${shared.includes(tag) ? styles.lit : ''}`}
+                          data-tag={tag}
+                        >
+                          {tag.charAt(0).toUpperCase() + tag.slice(1)}
+                        </span>
+                        {j < p.tags.length - 1 ? ', ' : ''}
                       </span>
                     ))}
-                  </div>
-                  <h2>{p.title}</h2>
-                  <p>{p.description}</p>
+                  </p>
                 </div>
-                <span className={styles.statusChip}>{p.status}</span>
               </div>
             )
           })}

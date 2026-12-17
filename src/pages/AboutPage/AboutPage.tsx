@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { Link } from 'react-router-dom'
 import Navbar from '../../components/layout/Navbar/Navbar'
 import Footer from '../../components/layout/Footer/Footer'
 import {
@@ -10,7 +11,7 @@ import {
   talks,
   type CvEntry,
 } from '../../data/cvContent'
-import { principles } from '../../data/designLanguage'
+import { SHOW_NOTES } from '../../data/notes'
 import styles from './AboutPage.module.css'
 
 function CvSection({ label, entries }: { label: string; entries: CvEntry[] }) {
@@ -120,25 +121,20 @@ export default function AboutPage() {
         <img src="/Wheat.png" alt="" aria-hidden="true" className={styles.botanical} />
       </header>
 
-      <section className={styles.language} aria-labelledby="design-language">
-        <div className={styles.languageHead}>
-          <h2 id="design-language" className={styles.label}>Design language</h2>
-          <p className={styles.languageIntro}>
-            A working draft, after Virgil Abloh&rsquo;s &ldquo;personal design language.&rdquo;
-          </p>
-        </div>
-        <ol className={styles.principles}>
-          {principles.map(p => (
-            <li key={p.num} className={styles.principle}>
-              <span className={styles.num} style={{ color: p.color, borderColor: p.color }}>
-                {p.num}
-              </span>
-              <h3>{p.name}</h3>
-              <p>{p.note}</p>
-            </li>
-          ))}
-        </ol>
+      {SHOW_NOTES && (
+      <section className={styles.teaser} aria-labelledby="design-language">
+        <p className={styles.eyebrow}>A working design language</p>
+        <h2 id="design-language">Let the material resist.</h2>
+        <p>
+          I&rsquo;ve been collecting a set of ideas that recur across my work in art, education,
+          and computational design. They&rsquo;re provisional, and some are in tension with one
+          another.
+        </p>
+        <Link to="/notes/design-language" className={styles.teaserLink}>
+          Read my working design language →
+        </Link>
       </section>
+      )}
 
       <main className={styles.cv}>
         <CvSection label="Experience" entries={experience} />

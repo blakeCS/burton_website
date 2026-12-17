@@ -11,25 +11,25 @@ export const gravityItems = [
     botanical: '/fullYarrow.jpeg',
     title: 'Surfacing the invisible',
     description:
-      "Technology, computation, and design as tools for revealing what's hidden in systems, in learning, in communities.",
+      "Revealing what's hidden in systems, learning, and communities.",
   },
   {
     botanical: '/fullDaisy.jpeg',
     title: 'Making as inquiry',
     description:
-      'Artistic practice, curriculum design, and computational thinking as parallel forms of building, testing, and revising ideas.',
+      'Building, testing, and revising ideas through artistic and computational practice.',
   },
   {
     botanical: '/Lupine.png',
     title: 'Technology in service of people',
     description:
-      'How AI, computation, and digital tools deepen thinking, expand participation, and strengthen communities — when used with intention.',
+      'Deepening thinking and expanding participation.',
   },
   {
     botanical: '/Anise Hyssop.png',
     title: 'Trust as infrastructure',
     description:
-      'Learning, coaching, and institutional change all depend on relational conditions that have to be built before anything else works.',
+      'The relational conditions that make learning and change possible.',
   },
 ]
 

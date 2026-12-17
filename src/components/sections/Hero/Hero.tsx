@@ -4,7 +4,7 @@ import styles from './Hero.module.css'
 export default function Hero() {
   return (
     <section className={styles.section}>
-      <div>
+      <div className={styles.intro}>
         <h1 className={styles.heading}>
           Designing for learning, <em>inquiry,</em> and trust.
         </h1>
@@ -22,11 +22,10 @@ export default function Hero() {
         </div>
         <div className={styles.buttonRow}>
           <a className={styles.btnPrimary} href="#questions">Start with the questions →</a>
-          <a className={styles.btnGhost} href="#about">About</a>
         </div>
       </div>
 
-      <aside className={styles.gravityCard}>
+      <aside className={styles.gravity}>
         <p className={styles.eyebrow}>Centers of gravity</p>
         <ul>
           {gravityItems.map(({ botanical, title, description }) => (

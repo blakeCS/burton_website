@@ -1,9 +1,11 @@
 import { useLocation, Link } from 'react-router-dom'
+import { SHOW_NOTES } from '../../../data/notes'
 import styles from './Navbar.module.css'
 
 const NAV_ITEMS = [
   { label: 'Questions',         sectionHash: '#questions' },
   { label: 'Work',              href: '/work' },
+  { label: 'Notes',             href: '/notes' },
   { label: 'About',             href: '/about' },
   { label: 'Contact',           sectionHash: '#contact' },
 ] as const
@@ -24,9 +26,9 @@ export default function Navbar() {
           Madeline Burton <span className={styles.nameSubtitle}>— learning systems designer</span>
         </Link>
         <nav className={styles.nav}>
-          {NAV_ITEMS.map(item => {
+          {NAV_ITEMS.filter(item => SHOW_NOTES || item.label !== 'Notes').map(item => {
             if ('href' in item) {
-              const active = pathname === item.href
+              const active = pathname === item.href || pathname.startsWith(item.href + '/')
               return (
                 <Link
                   key={item.label}
